@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Airways — Designed to Perfection</title>
+	<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+	<header class="site-header">
+		<div class="container header-inner">
+			<div class="logo">Airways</div>
+			<button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰</button>
+			<nav id="main-nav" class="main-nav">
+				<ul>
+					<li><a href="#home">Home</a></li>
+					<li><a href="#about">About</a></li>
+					<li><a href="#projects">Projects</a></li>
+					<li><a href="#services">Services</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
+		</div>
+	</header>
+
+	<main>
+		<section id="home" class="hero">
+			<div class="hero-overlay"></div>
+			<div class="hero-content container">
+				<h1>Airways — Designed to Perfection</h1>
+				<p class="lead">Your comfort, our priority.</p>
+				<a class="cta" href="#contact">Get a Quote</a>
+			</div>
+		</section>
+
+		<section id="about" class="section container themed">
+			<h2>About</h2>
+			<p>We design and install high-quality HVAC solutions for residential and light-commercial sites. Excellence in service and attention to detail are our hallmarks.</p>
+		</section>
+
+		<section id="projects" class="section container themed">
+			<h2>Projects</h2>
+			<div class="grid">
+				<article class="card">
+					<div class="card-img" style="background-image:url('assets/hvac.jpeg')"></div>
+					<h3>Rooftop Installation</h3>
+					<p>Recent rooftop air handling installation for a multi-family property.</p>
+				</article>
+				<article class="card">
+					<div class="card-img" style="background-image:url('assets/hero.jpg')"></div>
+					<h3>Residential Upgrade</h3>
+					<p>Efficient zoning and duct optimization for improved comfort.</p>
+				</article>
+				<article class="card">
+					<div class="card-img" style="background-image:url('assets/hero.jpg')"></div>
+					<h3>Maintenance Program</h3>
+					<p>Planned maintenance to extend equipment life and reduce costs.</p>
+				</article>
+			</div>
+		</section>
+
+		<section id="services" class="section container themed">
+			<h2>Services</h2>
+			<ul class="services-list">
+				<li>Design & Engineering</li>
+				<li>Installation</li>
+				<li>Preventive Maintenance</li>
+				<li>Emergency Repair</li>
+			</ul>
+		</section>
+
+		<section id="contact" class="section container themed">
+			<h2>Contact</h2>
+			<form id="contact-form" class="contact-form">
+				<label>
+					Name
+					<input type="text" name="name" required />
+				</label>
+				<label>
+					Email
+					<input type="email" name="email" required />
+				</label>
+				<label>
+					Message
+					<textarea name="message" rows="4" required></textarea>
+				</label>
+				<button type="submit">Send</button>
+			</form>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<p>&copy; <span id="year"></span> Airways. All rights reserved.</p>
+		</div>
+	</footer>
+
+	<script src="js/scripts.js"></script>
+</body>
+</html>

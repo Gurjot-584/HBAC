@@ -1,0 +1,95 @@
+:root{
+	--accent:#0b74d1;
+	--dark: #0f1720;
+	--muted:#6b7280;
+	--container:1100px;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%;}
+body{margin:0;color:var(--dark);background:#fff;line-height:1.5}
+.container{max-width:var(--container);margin:0 auto;padding:0 1rem}
+
+/* Header */
+.site-header{background:transparent;position:fixed;top:0;left:0;right:0;z-index:30}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+.logo{font-weight:700;font-size:1.25rem;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
+.main-nav a{color:#fff;text-decoration:none;padding:.5rem .75rem;border-radius:6px;transition:background .15s}
+.main-nav a:hover{background:rgba(255,255,255,0.08)}
+.nav-toggle{display:none;background:transparent;border:0;color:#fff;font-size:1.25rem}
+
+/* Hero */
+.hero{
+	min-height:72vh;
+	background-image: url('../assets/hvac.jpeg');
+	background-size:cover;
+	background-position:center 10%;
+	position:relative;
+	display:flex;
+	align-items:center;
+	color:#fff;
+}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(10,10,10,.35), rgba(10,10,10,.75))}
+.hero-content{position:relative;padding:6rem 1.25rem;text-align:center;margin:auto;max-width:900px;background:rgba(0,0,0,.28);border-radius:12px;backdrop-filter:saturate(90%) blur(2px)}
+.hero h1{font-size:clamp(2rem,5vw,4rem);line-height:1.02;margin:0 0 .5rem;font-weight:700;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.lead{opacity:.95;margin-bottom:1.25rem;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.cta{display:inline-block;background:var(--accent);color:#fff;padding:.75rem 1.2rem;border-radius:8px;text-decoration:none}
+/* Sections */
+.section{padding:4rem 0}
+.section h2{margin-top:0}
+
+/* Themed background for sections (About -> Footer) */
+.section.themed{
+    position: relative;
+    overflow: hidden;
+    /* Soft neutral gradient base to unify the look */
+    background: linear-gradient(180deg, #ffffff 0%, #f7fbff 50%, #ffffff 100%);
+}
+
+/* Subtle HVAC image layer, filtered to avoid distracting the content */
+.section.themed::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/hvac.jpeg');
+    background-size: cover;
+    background-position: center 40%;
+    /* Tone down the photo so text and UI remain primary */
+    filter: grayscale(35%) saturate(85%) brightness(1.03) contrast(1.05) opacity(.22);
+    transform: scale(1.04);
+    z-index: 0;
+}
+
+/* Ensure section content sits above the decorative layer */
+.section.themed > *{ position: relative; z-index: 1; }
+
+/* Projects grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.card{background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(16,24,40,.06);overflow:hidden}
+.card-img{height:140px;background-size:cover;background-position:center}
+.card h3{margin:.75rem 1rem 0}
+.card p{margin:.5rem 1rem 1rem;color:var(--muted)}
+
+/* Services & Contact */
+.services-list{display:flex;flex-wrap:wrap;gap:.75rem;list-style:none;padding:0;margin:0}
+.services-list li{background:#f8fafc;padding:.6rem .8rem;border-radius:6px;color:var(--dark)}
+.contact-form{display:grid;gap:.6rem;max-width:640px}
+.contact-form label{display:block;font-size:.9rem}
+.contact-form input,.contact-form textarea{width:100%;padding:.6rem;border:1px solid #e6e9ee;border-radius:6px}
+
+/* Footer */
+.site-footer{background:#f8fafc;padding:1.25rem 0;text-align:center;color:var(--muted)}
+
+/* Responsive */
+@media (max-width:900px){
+	.main-nav{position:fixed;top:64px;right:0;background:rgba(8,10,15,.9);backdrop-filter:blur(6px);width:220px;height:calc(100% - 64px);transform:translateX(110%);transition:transform .25s}
+	.main-nav.open{transform:translateX(0)}
+	.main-nav ul{flex-direction:column;padding:1rem}
+	.nav-toggle{display:block}
+	.logo{color:#fff}
+	/* Align mobile crop with desktop at center 40% for consistency */
+	.hero{background-position:center 40%;}
+	/* Mobile: keep the decorative image subtle and well-cropped */
+	.section.themed::before{background-position:center 45%; opacity:.24}
+}
